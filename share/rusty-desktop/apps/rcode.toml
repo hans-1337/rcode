@@ -1,0 +1,684 @@
+# The settings of rcode. rcode makes its own settings page from this file, and the
+# Settings of Rusty Desktop read it as well. Every setting has to be in here.
+command = "rcode"
+name = "rcode"
+icon = "code"
+config = "rcode/config.toml"
+
+[[pages]]
+name = ["Personalization", "Přizpůsobení"]
+
+[[pages.rows]]
+kind = "title"
+name = ["Colors", "Barvy"]
+
+[[pages.rows]]
+kind = "choice"
+key = "look.theme"
+name = ["Mode", "Režim"]
+default = "auto"
+values = ["auto", "dark", "light"]
+labels = [["Like the desktop", "Podle plochy"], ["Dark", "Tmavý"], ["Light", "Světlý"]]
+
+[[pages.rows]]
+kind = "color"
+key = "look.accent"
+name = ["Accent color", "Barva zvýraznění"]
+default = ""
+
+[[pages.rows]]
+kind = "list"
+key = "look.colors"
+name = ["Colors of the code", "Barvy kódu"]
+default = "auto"
+values = ["auto", "OneHalfDark", "TwoDark", "Monokai Extended", "Dracula", "Nord", "gruvbox-dark", "Catppuccin Mocha", "Solarized (dark)", "zenburn", "OneHalfLight", "GitHub", "gruvbox-light", "Catppuccin Latte", "Solarized (light)"]
+labels = [["Like the window", "Podle okna"], "One Half Dark", "One Dark", "Monokai", "Dracula", "Nord", "Gruvbox Dark", "Catppuccin Mocha", "Solarized Dark", "Zenburn", "One Half Light", "GitHub", "Gruvbox Light", "Catppuccin Latte", "Solarized Light"]
+help = ["An extension can bring more", "Další může přidat rozšíření"]
+
+[[pages.rows]]
+kind = "title"
+name = ["Text", "Text"]
+
+[[pages.rows]]
+kind = "input"
+key = "look.mono_font"
+name = ["Font", "Písmo"]
+default = "monospace"
+help = ["Where all letters are equally wide", "Kde jsou všechna písmena stejně široká"]
+
+[[pages.rows]]
+kind = "slider"
+key = "look.font_size"
+name = ["Size", "Velikost"]
+default = 14
+from = 7
+to = 32
+step = 1
+
+[[pages.rows]]
+kind = "slider"
+key = "look.line_height"
+name = ["Height of the lines", "Výška řádků"]
+default = 1.25
+from = 0.9
+to = 2.0
+step = 0.05
+
+[[pages.rows]]
+kind = "switch"
+key = "look.numbers"
+name = ["Line numbers", "Čísla řádků"]
+default = true
+
+[[pages.rows]]
+kind = "switch"
+key = "look.guides"
+name = ["Lines that show how deep the code is", "Čáry podle hloubky kódu"]
+default = true
+
+[[pages.rows]]
+kind = "switch"
+key = "look.current_line"
+name = ["Highlight the current line", "Zvýraznit aktuální řádek"]
+default = true
+
+[[pages.rows]]
+kind = "choice"
+key = "look.cursor"
+name = ["Cursor", "Kurzor"]
+default = "line"
+values = ["line", "block"]
+labels = [["Line", "Čára"], ["Block", "Blok"]]
+
+[[pages.rows]]
+kind = "switch"
+key = "look.blink"
+name = ["The cursor blinks", "Kurzor bliká"]
+default = true
+
+[[pages.rows]]
+kind = "title"
+name = ["Window", "Okno"]
+
+[[pages.rows]]
+kind = "switch"
+key = "look.status"
+name = ["Status bar", "Stavový řádek"]
+default = true
+
+[[pages.rows]]
+kind = "choice"
+key = "look.language"
+name = ["Language", "Jazyk"]
+default = "auto"
+values = ["auto", "english", "czech"]
+labels = [["Like the desktop", "Podle plochy"], "English", "Čeština"]
+
+[[pages]]
+name = ["Editing", "Úpravy"]
+
+[[pages.rows]]
+kind = "title"
+name = ["Indentation", "Odsazení"]
+
+[[pages.rows]]
+kind = "choice"
+key = "edit.indent"
+name = ["With", "Pomocí"]
+default = "spaces"
+values = ["spaces", "tabs"]
+labels = [["Spaces", "Mezer"], ["Tabs", "Tabulátorů"]]
+help = ["Files that are indented already keep their own way", "Soubory, které už odsazené jsou, si nechají svoje"]
+
+[[pages.rows]]
+kind = "slider"
+key = "edit.width"
+name = ["How wide", "Jak široké"]
+default = 4
+from = 1
+to = 8
+step = 1
+
+[[pages.rows]]
+kind = "title"
+name = ["Typing", "Psaní"]
+
+[[pages.rows]]
+kind = "switch"
+key = "edit.pairs"
+name = ["Close brackets and quotes", "Uzavírat závorky a uvozovky"]
+default = true
+
+[[pages.rows]]
+kind = "switch"
+key = "edit.suggest"
+name = ["Suggest words while typing", "Navrhovat slova při psaní"]
+default = true
+help = ["Ctrl+Space works always", "Ctrl+mezerník funguje vždy"]
+
+[[pages.rows]]
+kind = "title"
+name = ["Saving", "Ukládání"]
+
+[[pages.rows]]
+kind = "switch"
+key = "save.trim"
+name = ["Remove spaces at the ends of lines", "Odstranit mezery na koncích řádků"]
+default = true
+
+[[pages.rows]]
+kind = "switch"
+key = "save.last_line"
+name = ["End the file with a new line", "Zakončit soubor novým řádkem"]
+default = true
+
+[[pages.rows]]
+kind = "switch"
+key = "save.auto"
+name = ["Save when the window loses the keyboard", "Uložit, když okno přestane být aktivní"]
+default = false
+
+[[pages.rows]]
+kind = "title"
+name = ["Building", "Sestavení"]
+
+[[pages.rows]]
+kind = "switch"
+key = "build.save"
+name = ["Save everything first", "Nejdřív vše uložit"]
+default = true
+
+[[pages.rows]]
+kind = "title"
+name = ["Files", "Soubory"]
+
+[[pages.rows]]
+kind = "switch"
+key = "files.hidden"
+name = ["Hidden files", "Skryté soubory"]
+default = true
+
+[[pages.rows]]
+kind = "switch"
+key = "files.restore"
+name = ["Open the last folder when it starts", "Při spuštění otevřít poslední složku"]
+default = true
+
+[[pages]]
+name = ["Shortcuts", "Klávesové zkratky"]
+
+[[pages.rows]]
+kind = "text"
+name = ["Every command is also in the list that opens with Ctrl+Shift+P. In the terminal, only the shortcuts with Ctrl+Shift and those for the panel work, everything else goes to the program there.", "Každý příkaz je i v seznamu, který otevře Ctrl+Shift+P. V terminálu fungují jen zkratky s Ctrl+Shift a ty pro panel, vše ostatní dostane program v něm."]
+
+[[pages.rows]]
+kind = "title"
+name = ["Files", "Soubory"]
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.new"
+name = ["New file", "Nový soubor"]
+default = "Ctrl+N"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.open"
+name = ["Open a file", "Otevřít soubor"]
+default = "Ctrl+O"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.open_folder"
+name = ["Open a folder", "Otevřít složku"]
+default = "Ctrl+Shift+O"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.save"
+name = ["Save", "Uložit"]
+default = "Ctrl+S"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.save_as"
+name = ["Save as", "Uložit jako"]
+default = "Ctrl+Shift+S"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.save_all"
+name = ["Save everything", "Uložit vše"]
+default = "Ctrl+Alt+S"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.close"
+name = ["Close the file", "Zavřít soubor"]
+default = "Ctrl+W"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.reopen"
+name = ["Open the closed file again", "Znovu otevřít zavřený soubor"]
+default = "Ctrl+Shift+T"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.new_window"
+name = ["New window", "Nové okno"]
+default = "Ctrl+Shift+N"
+
+[[pages.rows]]
+kind = "title"
+name = ["Going around", "Pohyb"]
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.quick_open"
+name = ["Go to a file", "Přejít na soubor"]
+default = "Ctrl+P"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.commands"
+name = ["All commands", "Všechny příkazy"]
+default = "Ctrl+Shift+P"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.line"
+name = ["Go to a line", "Přejít na řádek"]
+default = "Ctrl+G"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.symbol"
+name = ["Go to a function or class", "Přejít na funkci nebo třídu"]
+default = "Ctrl+R"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.definition"
+name = ["Go to where it is made", "Přejít na místo vzniku"]
+default = "F12"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.back"
+name = ["Back", "Zpět"]
+default = "Alt+Left"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.forward"
+name = ["Forward", "Vpřed"]
+default = "Alt+Right"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.bracket"
+name = ["To the other bracket", "Na druhou závorku"]
+default = "Ctrl+Shift+backslash"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.next_tab"
+name = ["Next file", "Další soubor"]
+default = "Ctrl+Tab"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.previous_tab"
+name = ["Previous file", "Předchozí soubor"]
+default = "Ctrl+Shift+Tab"
+
+[[pages.rows]]
+kind = "title"
+name = ["Searching", "Hledání"]
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.find"
+name = ["Find", "Najít"]
+default = "Ctrl+F"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.replace"
+name = ["Replace", "Nahradit"]
+default = "Ctrl+H"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.find_next"
+name = ["Next one", "Další"]
+default = "F3"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.find_previous"
+name = ["Previous one", "Předchozí"]
+default = "Shift+F3"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.find_files"
+name = ["Find in all files", "Najít ve všech souborech"]
+default = "Ctrl+Shift+F"
+
+[[pages.rows]]
+kind = "title"
+name = ["Editing", "Úpravy"]
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.undo"
+name = ["Undo", "Zpět"]
+default = "Ctrl+Z"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.redo"
+name = ["Redo", "Znovu"]
+default = "Ctrl+Y"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.cut"
+name = ["Cut", "Vyjmout"]
+default = "Ctrl+X"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.copy"
+name = ["Copy", "Kopírovat"]
+default = "Ctrl+C"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.paste"
+name = ["Paste", "Vložit"]
+default = "Ctrl+V"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.complete"
+name = ["Suggest words", "Navrhnout slova"]
+default = "Ctrl+space"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.comment"
+name = ["Comment on or off", "Zakomentovat a zpět"]
+default = "Ctrl+slash"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.line_up"
+name = ["Move the line up", "Posunout řádek nahoru"]
+default = "Alt+Up"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.line_down"
+name = ["Move the line down", "Posunout řádek dolů"]
+default = "Alt+Down"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.copy_up"
+name = ["Copy the line up", "Kopírovat řádek nahoru"]
+default = "Alt+Shift+Up"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.copy_down"
+name = ["Copy the line down", "Kopírovat řádek dolů"]
+default = "Alt+Shift+Down"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.delete_line"
+name = ["Delete the line", "Smazat řádek"]
+default = "Ctrl+Shift+K"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.line_below"
+name = ["New line below", "Nový řádek pod"]
+default = "Ctrl+Return"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.line_above"
+name = ["New line above", "Nový řádek nad"]
+default = "Ctrl+Shift+Return"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.indent"
+name = ["Indent", "Odsadit"]
+default = "Ctrl+bracketright"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.outdent"
+name = ["Less indentation", "Zmenšit odsazení"]
+default = "Ctrl+bracketleft"
+
+[[pages.rows]]
+kind = "title"
+name = ["Selecting", "Výběr"]
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.select_all"
+name = ["Select everything", "Vybrat vše"]
+default = "Ctrl+A"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.select_line"
+name = ["Select the line", "Vybrat řádek"]
+default = "Ctrl+L"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.next_same"
+name = ["Also the next same word", "Také další stejné slovo"]
+default = "Ctrl+D"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.all_same"
+name = ["All same words", "Všechna stejná slova"]
+default = "Ctrl+Shift+L"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.select_more"
+name = ["Select more around", "Rozšířit výběr"]
+default = "Alt+Shift+Right"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.cursor_up"
+name = ["One more cursor above", "Další kurzor nad"]
+default = "Ctrl+Alt+Up"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.cursor_down"
+name = ["One more cursor below", "Další kurzor pod"]
+default = "Ctrl+Alt+Down"
+
+[[pages.rows]]
+kind = "title"
+name = ["Building", "Sestavení"]
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.run"
+name = ["Run", "Spustit"]
+default = "F5"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.build"
+name = ["Build", "Sestavit"]
+default = "F7"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.test"
+name = ["Test", "Testovat"]
+default = "Ctrl+F7"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.stop"
+name = ["Stop", "Zastavit"]
+default = "Shift+F5"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.next_problem"
+name = ["Next problem", "Další problém"]
+default = "F8"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.previous_problem"
+name = ["Previous problem", "Předchozí problém"]
+default = "Shift+F8"
+
+[[pages.rows]]
+kind = "title"
+name = ["Window", "Okno"]
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.sidebar"
+name = ["Left side on or off", "Levá strana"]
+default = "Ctrl+B"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.files"
+name = ["Files", "Soubory"]
+default = "Ctrl+Shift+E"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.extensions"
+name = ["Extensions", "Rozšíření"]
+default = "Ctrl+Shift+X"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.panel"
+name = ["Panel at the bottom", "Panel dole"]
+default = "Ctrl+J"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.terminal"
+name = ["To the terminal and back", "Do terminálu a zpět"]
+default = "Ctrl+grave"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.new_terminal"
+name = ["New terminal", "Nový terminál"]
+default = "Ctrl+Shift+grave"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.problems"
+name = ["Problems", "Problémy"]
+default = "Ctrl+Shift+M"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.language"
+name = ["Choose the language of the file", "Zvolit jazyk souboru"]
+default = "Ctrl+Alt+L"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.colors"
+name = ["Choose the colors", "Zvolit barvy"]
+default = "Ctrl+Alt+K"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.larger"
+name = ["Larger text", "Větší text"]
+default = "Ctrl+plus"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.smaller"
+name = ["Smaller text", "Menší text"]
+default = "Ctrl+minus"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.fullscreen"
+name = ["Full screen", "Celá obrazovka"]
+default = "F11"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.settings"
+name = ["Settings", "Nastavení"]
+default = "Ctrl+comma"
+
+[[pages]]
+name = ["Extensions", "Rozšíření"]
+
+[[pages.rows]]
+kind = "text"
+name = ["Extensions are folders in ~/.config/rcode/extensions. They add languages, commands, snippets and colors. Switch them on and off on the left side of rcode: Ctrl+Shift+X.", "Rozšíření jsou složky v ~/.config/rcode/extensions. Přidávají jazyky, příkazy, úryvky a barvy. Zapínají se na levé straně rcode: Ctrl+Shift+X."]
+
+[[pages.rows]]
+kind = "switch"
+key = "extensions.on_save"
+name = ["They may change files when saving", "Smí měnit soubory při ukládání"]
+default = true
+help = ["Such as formatters", "Například formátování"]
+
+[[pages.rows]]
+kind = "slider"
+key = "extensions.wait"
+name = ["Seconds to wait for them", "Kolik sekund na ně čekat"]
+default = 3
+from = 1
+to = 20
+step = 1
+
+[[pages]]
+name = ["Performance", "Výkon"]
+
+[[pages.rows]]
+kind = "slider"
+key = "performance.largest"
+name = ["Largest file with colors in MB", "Největší obarvený soubor v MB"]
+default = 10
+from = 1
+to = 200
+step = 1
+
+[[pages.rows]]
+kind = "slider"
+key = "performance.history"
+name = ["Lines that a terminal remembers", "Řádky, které si terminál pamatuje"]
+default = 10000
+from = 1000
+to = 100000
+step = 1000
+
+[[pages.rows]]
+kind = "text"
+name = ["Colors are only made for what can be seen, and git and searching run in the background.", "Barví se jen to, co je vidět, a git a hledání běží na pozadí."]

@@ -1,0 +1,738 @@
+# The languages that rcode knows. Extensions use the same words, and can replace
+# anything in here. "syntax" is the name of the coloring, if it isn't the same.
+#
+# In commands, {file} is the file, {folder} its folder, {name} its name without
+# the ending, and {out} a place for the finished program.
+
+[[language]]
+name = "Rust"
+files = ["rs"]
+comment = "//"
+block = ["/*", "*/"]
+build = "rustc -g {file} -o {out}"
+run = "rustc -g {file} -o {out} && {out}"
+
+[[language]]
+name = "C"
+files = ["c", "h"]
+comment = "//"
+block = ["/*", "*/"]
+build = "cc -Wall -Wextra -g {file} -o {out} -lm"
+run = "cc -Wall -Wextra -g {file} -o {out} -lm && {out}"
+
+[[language]]
+name = "C++"
+files = ["cpp", "cc", "cxx", "c++", "hpp", "hh", "hxx", "ino"]
+comment = "//"
+block = ["/*", "*/"]
+build = "c++ -std=c++20 -Wall -Wextra -g {file} -o {out}"
+run = "c++ -std=c++20 -Wall -Wextra -g {file} -o {out} && {out}"
+
+[[language]]
+name = "C#"
+files = ["cs"]
+comment = "//"
+block = ["/*", "*/"]
+run = "dotnet run {file}"
+
+[[language]]
+name = "Go"
+files = ["go"]
+comment = "//"
+block = ["/*", "*/"]
+tabs = true
+build = "go build -o {out} {file}"
+run = "go run {file}"
+
+[[language]]
+name = "Zig"
+files = ["zig"]
+comment = "//"
+build = "zig build-exe {file} -femit-bin={out}"
+run = "zig run {file}"
+
+[[language]]
+name = "D"
+files = ["d", "di"]
+comment = "//"
+block = ["/*", "*/"]
+build = "dmd {file} -of={out}"
+run = "dmd -run {file}"
+
+[[language]]
+name = "Java"
+files = ["java"]
+comment = "//"
+block = ["/*", "*/"]
+build = "javac {file}"
+run = "java {file}"
+
+[[language]]
+name = "Kotlin"
+files = ["kt", "kts"]
+comment = "//"
+block = ["/*", "*/"]
+build = "kotlinc {file} -include-runtime -d {out}.jar"
+run = "kotlinc {file} -include-runtime -d {out}.jar && java -jar {out}.jar"
+
+[[language]]
+name = "Scala"
+files = ["scala", "sc"]
+comment = "//"
+block = ["/*", "*/"]
+indent = 2
+run = "scala {file}"
+
+[[language]]
+name = "Groovy"
+files = ["groovy", "gradle"]
+comment = "//"
+block = ["/*", "*/"]
+run = "groovy {file}"
+
+[[language]]
+name = "Swift"
+files = ["swift"]
+comment = "//"
+block = ["/*", "*/"]
+build = "swiftc {file} -o {out}"
+run = "swift {file}"
+
+[[language]]
+name = "Objective-C"
+files = ["m"]
+comment = "//"
+block = ["/*", "*/"]
+
+[[language]]
+name = "Dart"
+files = ["dart"]
+comment = "//"
+block = ["/*", "*/"]
+indent = 2
+build = "dart compile exe {file} -o {out}"
+run = "dart run {file}"
+
+[[language]]
+name = "Python"
+files = ["py", "pyw", "pyi"]
+names = ["SConstruct", "SConscript"]
+starts = ["python"]
+comment = "#"
+run = "python3 {file}"
+
+[[language]]
+name = "JavaScript"
+files = ["js", "mjs", "cjs", "jsx"]
+starts = ["node", "deno", "bun"]
+comment = "//"
+block = ["/*", "*/"]
+indent = 2
+run = "node {file}"
+
+[[language]]
+name = "TypeScript"
+files = ["ts", "mts", "cts"]
+comment = "//"
+block = ["/*", "*/"]
+indent = 2
+run = "node --experimental-strip-types {file}"
+
+[[language]]
+name = "TypeScript React"
+syntax = "TypeScriptReact"
+files = ["tsx"]
+comment = "//"
+block = ["/*", "*/"]
+indent = 2
+
+[[language]]
+name = "Vue"
+syntax = "Vue Component"
+files = ["vue"]
+block = ["<!--", "-->"]
+indent = 2
+
+[[language]]
+name = "Svelte"
+files = ["svelte"]
+block = ["<!--", "-->"]
+indent = 2
+
+[[language]]
+name = "HTML"
+files = ["html", "htm", "xhtml"]
+block = ["<!--", "-->"]
+indent = 2
+run = "xdg-open {file}"
+
+[[language]]
+name = "CSS"
+files = ["css"]
+block = ["/*", "*/"]
+indent = 2
+
+[[language]]
+name = "SCSS"
+files = ["scss"]
+comment = "//"
+block = ["/*", "*/"]
+indent = 2
+
+[[language]]
+name = "Sass"
+files = ["sass"]
+comment = "//"
+indent = 2
+
+[[language]]
+name = "Less"
+files = ["less"]
+comment = "//"
+block = ["/*", "*/"]
+indent = 2
+
+[[language]]
+name = "PHP"
+files = ["php", "phtml"]
+starts = ["php"]
+comment = "//"
+block = ["/*", "*/"]
+run = "php {file}"
+
+[[language]]
+name = "Ruby"
+files = ["rb", "gemspec", "rake"]
+names = ["Gemfile", "Rakefile"]
+starts = ["ruby"]
+comment = "#"
+indent = 2
+run = "ruby {file}"
+
+[[language]]
+name = "Perl"
+files = ["pl", "pm"]
+starts = ["perl"]
+comment = "#"
+run = "perl {file}"
+
+[[language]]
+name = "Lua"
+files = ["lua"]
+starts = ["lua"]
+comment = "--"
+block = ["--[[", "]]"]
+run = "lua {file}"
+
+[[language]]
+name = "Shell"
+syntax = "Bourne Again Shell (bash)"
+files = ["sh", "bash", "zsh", "ksh", "ebuild"]
+names = ["PKGBUILD", ".bashrc", ".zshrc", ".profile", ".bash_profile"]
+starts = ["sh", "bash", "zsh", "dash", "ksh"]
+comment = "#"
+run = "bash {file}"
+
+[[language]]
+name = "Fish"
+files = ["fish"]
+starts = ["fish"]
+comment = "#"
+run = "fish {file}"
+
+[[language]]
+name = "PowerShell"
+files = ["ps1", "psm1"]
+starts = ["pwsh"]
+comment = "#"
+block = ["<#", "#>"]
+keywords = ["begin", "break", "catch", "class", "continue", "data", "do", "else", "elseif", "end", "exit", "filter", "finally", "for", "foreach", "from", "function", "if", "in", "param", "process", "return", "switch", "throw", "trap", "try", "until", "using", "while"]
+types = ["string", "int", "bool", "double", "array", "hashtable", "object", "void", "switch"]
+constants = ["$true", "$false", "$null"]
+strings = ["\"", "'"]
+any_case = true
+run = "pwsh {file}"
+
+[[language]]
+name = "Batch File"
+files = ["bat", "cmd"]
+comment = "REM"
+
+[[language]]
+name = "Haskell"
+files = ["hs"]
+comment = "--"
+block = ["{-", "-}"]
+indent = 2
+build = "ghc {file} -outputdir {out}.d -o {out}"
+run = "runghc {file}"
+
+[[language]]
+name = "OCaml"
+files = ["ml", "mli"]
+block = ["(*", "*)"]
+indent = 2
+run = "ocaml {file}"
+
+[[language]]
+name = "F#"
+files = ["fs", "fsx", "fsi"]
+comment = "//"
+block = ["(*", "*)"]
+run = "dotnet fsi {file}"
+
+[[language]]
+name = "Elixir"
+files = ["ex", "exs"]
+starts = ["elixir"]
+comment = "#"
+indent = 2
+run = "elixir {file}"
+
+[[language]]
+name = "Erlang"
+files = ["erl", "hrl"]
+starts = ["escript"]
+comment = "%"
+run = "escript {file}"
+
+[[language]]
+name = "Elm"
+files = ["elm"]
+comment = "--"
+block = ["{-", "-}"]
+run = "elm make {file}"
+
+[[language]]
+name = "Clojure"
+files = ["clj", "cljs", "cljc", "edn"]
+comment = ";"
+indent = 2
+run = "clojure -M {file}"
+
+[[language]]
+name = "Lisp"
+files = ["lisp", "cl", "el", "lsp"]
+comment = ";"
+indent = 2
+run = "sbcl --script {file}"
+
+[[language]]
+name = "Scheme"
+syntax = "Racket"
+files = ["scm", "ss", "rkt"]
+comment = ";"
+indent = 2
+run = "racket {file}"
+
+[[language]]
+name = "R"
+files = ["r"]
+starts = ["Rscript"]
+comment = "#"
+indent = 2
+run = "Rscript {file}"
+
+[[language]]
+name = "Julia"
+files = ["jl"]
+starts = ["julia"]
+comment = "#"
+block = ["#=", "=#"]
+run = "julia {file}"
+
+[[language]]
+name = "MATLAB"
+files = ["matlab"]
+comment = "%"
+run = "octave {file}"
+
+[[language]]
+name = "Fortran"
+syntax = "Fortran (Modern)"
+files = ["f90", "f95", "f03", "f08"]
+comment = "!"
+build = "gfortran -Wall -g {file} -o {out}"
+run = "gfortran -Wall -g {file} -o {out} && {out}"
+
+[[language]]
+name = "Pascal"
+files = ["pas", "pp", "dpr"]
+comment = "//"
+block = ["{", "}"]
+indent = 2
+build = "fpc {file} -o{out}"
+run = "fpc {file} -o{out} && {out}"
+
+[[language]]
+name = "Ada"
+files = ["adb", "ads", "ada"]
+comment = "--"
+indent = 3
+build = "gnatmake {file} -o {out}"
+run = "gnatmake {file} -o {out} && {out}"
+
+[[language]]
+name = "Nim"
+files = ["nim", "nims"]
+comment = "#"
+indent = 2
+build = "nim c -o:{out} {file}"
+run = "nim c -r --outdir:{out}.d {file}"
+
+[[language]]
+name = "Crystal"
+files = ["cr"]
+comment = "#"
+indent = 2
+build = "crystal build {file} -o {out}"
+run = "crystal run {file}"
+
+[[language]]
+name = "V"
+files = ["v", "vsh"]
+comment = "//"
+block = ["/*", "*/"]
+tabs = true
+keywords = ["as", "asm", "assert", "atomic", "break", "const", "continue", "defer", "else", "enum", "fn", "for", "global", "go", "goto", "if", "import", "in", "interface", "is", "isreftype", "lock", "match", "module", "mut", "none", "or", "pub", "return", "rlock", "select", "shared", "sizeof", "spawn", "static", "struct", "type", "typeof", "union", "unsafe", "volatile"]
+types = ["bool", "string", "i8", "i16", "int", "i64", "i128", "u8", "u16", "u32", "u64", "u128", "rune", "f32", "f64", "isize", "usize", "voidptr", "any"]
+constants = ["true", "false"]
+strings = ["'", "\"", "`"]
+build = "v {file} -o {out}"
+run = "v run {file}"
+
+[[language]]
+name = "Odin"
+files = ["odin"]
+comment = "//"
+block = ["/*", "*/"]
+tabs = true
+build = "odin build {file} -file -out:{out}"
+run = "odin run {file} -file -out:{out}"
+
+[[language]]
+name = "Assembly"
+syntax = "x86_64 Assembly"
+files = ["asm", "s", "nasm", "inc"]
+comment = ";"
+build = "nasm -felf64 {file} -o {out}.o && ld {out}.o -o {out}"
+run = "nasm -felf64 {file} -o {out}.o && ld {out}.o -o {out} && {out}"
+
+[[language]]
+name = "Verilog"
+files = ["sv", "svh", "vh"]
+comment = "//"
+block = ["/*", "*/"]
+indent = 2
+run = "iverilog -g2012 {file} -o {out} && vvp {out}"
+
+[[language]]
+name = "VHDL"
+files = ["vhd", "vhdl"]
+comment = "--"
+indent = 2
+
+[[language]]
+name = "GLSL"
+files = ["glsl", "vert", "frag", "comp", "geom"]
+comment = "//"
+block = ["/*", "*/"]
+
+[[language]]
+name = "WGSL"
+files = ["wgsl"]
+comment = "//"
+block = ["/*", "*/"]
+
+[[language]]
+name = "SQL"
+files = ["sql", "ddl", "dml"]
+comment = "--"
+block = ["/*", "*/"]
+
+[[language]]
+name = "GraphQL"
+files = ["graphql", "gql"]
+comment = "#"
+indent = 2
+
+[[language]]
+name = "Protocol Buffer"
+files = ["proto"]
+comment = "//"
+block = ["/*", "*/"]
+indent = 2
+
+[[language]]
+name = "Solidity"
+files = ["sol"]
+comment = "//"
+block = ["/*", "*/"]
+build = "solc --bin {file}"
+
+[[language]]
+name = "Prolog"
+files = ["pro", "prolog"]
+comment = "%"
+block = ["/*", "*/"]
+keywords = ["is", "mod", "rem", "dynamic", "discontiguous", "module", "use_module", "initialization", "not", "fail", "true", "false", "halt", "assert", "retract", "findall", "forall", "member", "append", "write", "writeln", "nl", "format"]
+strings = ["'", "\""]
+run = "swipl {file}"
+
+[[language]]
+name = "Tcl"
+files = ["tcl", "tk"]
+starts = ["tclsh", "wish"]
+comment = "#"
+run = "tclsh {file}"
+
+[[language]]
+name = "AWK"
+files = ["awk"]
+starts = ["awk", "gawk"]
+comment = "#"
+
+[[language]]
+name = "Nix"
+files = ["nix"]
+comment = "#"
+block = ["/*", "*/"]
+indent = 2
+
+[[language]]
+name = "CMake"
+files = ["cmake"]
+names = ["CMakeLists.txt"]
+comment = "#"
+
+[[language]]
+name = "Makefile"
+files = ["mk", "mak"]
+names = ["Makefile", "makefile", "GNUmakefile"]
+comment = "#"
+tabs = true
+
+[[language]]
+name = "Dockerfile"
+files = ["dockerfile"]
+names = ["Dockerfile", "Containerfile"]
+comment = "#"
+
+[[language]]
+name = "Terraform"
+files = ["tf", "tfvars", "hcl"]
+comment = "#"
+block = ["/*", "*/"]
+indent = 2
+
+[[language]]
+name = "JSON"
+files = ["json", "jsonc", "json5", "webmanifest", "geojson"]
+names = [".prettierrc", ".eslintrc", "composer.lock", "flake.lock"]
+comment = "//"
+indent = 2
+
+[[language]]
+name = "TOML"
+files = ["toml"]
+names = ["Cargo.lock", "Pipfile"]
+comment = "#"
+
+[[language]]
+name = "YAML"
+files = ["yml", "yaml"]
+names = [".clang-format"]
+comment = "#"
+indent = 2
+
+[[language]]
+name = "RON"
+syntax = "Rust"
+files = ["ron"]
+comment = "//"
+block = ["/*", "*/"]
+
+[[language]]
+name = "XML"
+files = ["xml", "svg", "xsd", "xsl", "xslt", "plist", "ui", "qrc", "csproj", "fsproj"]
+block = ["<!--", "-->"]
+indent = 2
+
+[[language]]
+name = "INI"
+files = ["ini", "cfg", "conf", "desktop", "service", "socket", "timer", "properties", "editorconfig"]
+names = [".gitconfig", ".editorconfig"]
+comment = "#"
+
+[[language]]
+name = "Markdown"
+files = ["md", "markdown", "mdx"]
+names = ["README", "CHANGELOG"]
+block = ["<!--", "-->"]
+
+[[language]]
+name = "LaTeX"
+files = ["tex", "sty", "cls", "bib"]
+comment = "%"
+indent = 2
+build = "latexmk -pdf -cd {file}"
+run = "latexmk -pdf -cd {file} && xdg-open {folder}/{name}.pdf"
+
+[[language]]
+name = "Typst"
+files = ["typ"]
+comment = "//"
+block = ["/*", "*/"]
+indent = 2
+build = "typst compile {file}"
+run = "typst compile {file} && xdg-open {folder}/{name}.pdf"
+
+[[language]]
+name = "Diff"
+files = ["diff", "patch"]
+
+[[language]]
+name = "Git Ignore"
+syntax = "Git Ignore"
+names = [".gitignore", ".ignore", ".dockerignore"]
+comment = "#"
+
+[[language]]
+name = "GDScript"
+syntax = "GDScript (Godot Engine)"
+files = ["gd"]
+comment = "#"
+tabs = true
+
+[[language]]
+name = "QML"
+files = ["qml"]
+comment = "//"
+block = ["/*", "*/"]
+run = "qml {file}"
+
+[[language]]
+name = "COBOL"
+files = ["cob", "cbl", "cpy"]
+comment = "*>"
+build = "cobc -x -free {file} -o {out}"
+run = "cobc -x -free {file} -o {out} && {out}"
+
+[[language]]
+name = "VimL"
+files = ["vim"]
+names = [".vimrc", "vimrc"]
+comment = "\""
+
+[[language]]
+name = "Graphviz"
+syntax = "Graphviz (DOT)"
+files = ["dot", "gv"]
+comment = "//"
+block = ["/*", "*/"]
+build = "dot -Tsvg {file} -o {folder}/{name}.svg"
+
+# Projects: which file shows what it is, and its commands. The first one counts.
+# A file in another language is started by itself, if that is possible.
+
+[[project]]
+name = "Cargo"
+languages = ["Rust", "RON"]
+file = "Cargo.toml"
+build = "cargo build"
+run = "cargo run"
+test = "cargo test"
+
+[[project]]
+name = "Go"
+languages = ["Go"]
+file = "go.mod"
+build = "go build ./..."
+run = "go run ."
+test = "go test ./..."
+
+[[project]]
+name = "Zig"
+languages = ["Zig"]
+file = "build.zig"
+build = "zig build"
+run = "zig build run"
+test = "zig build test"
+
+[[project]]
+name = "npm"
+languages = ["JavaScript", "TypeScript", "TypeScript React", "Vue", "Svelte", "HTML", "CSS", "SCSS", "Sass", "Less"]
+file = "package.json"
+build = "npm run build"
+run = "npm start"
+test = "npm test"
+
+[[project]]
+name = "Meson"
+languages = ["C", "C++", "Vala"]
+file = "meson.build"
+build = "{ [ -d build ] || meson setup build; } && meson compile -C build"
+test = "meson test -C build"
+
+[[project]]
+name = "CMake"
+languages = ["C", "C++", "Objective-C"]
+file = "CMakeLists.txt"
+build = "cmake -B build && cmake --build build -j"
+test = "ctest --test-dir build --output-on-failure"
+
+[[project]]
+name = "Gradle"
+languages = ["Java", "Kotlin", "Groovy", "Scala"]
+file = "gradlew"
+build = "./gradlew build"
+run = "./gradlew run"
+test = "./gradlew test"
+
+[[project]]
+name = "Maven"
+languages = ["Java", "Kotlin", "Scala"]
+file = "pom.xml"
+build = "mvn package"
+run = "mvn exec:java"
+test = "mvn test"
+
+[[project]]
+name = "Stack"
+languages = ["Haskell"]
+file = "stack.yaml"
+build = "stack build"
+run = "stack run"
+test = "stack test"
+
+[[project]]
+name = "Mix"
+languages = ["Elixir", "Erlang"]
+file = "mix.exs"
+build = "mix compile"
+run = "mix run"
+test = "mix test"
+
+[[project]]
+name = "Dub"
+languages = ["D"]
+file = "dub.json"
+build = "dub build"
+run = "dub run"
+test = "dub test"
+
+[[project]]
+name = "Flutter"
+languages = ["Dart"]
+file = "pubspec.yaml"
+build = "dart compile exe bin/*.dart"
+run = "dart run"
+test = "dart test"
+
+[[project]]
+name = "Make"
+languages = ["C", "C++", "Assembly", "Fortran", "Pascal"]
+file = "Makefile"
+build = "make -j"
+run = "make run"
+test = "make test"

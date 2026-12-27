@@ -1,0 +1,53 @@
+# An extension for rcode. Everything in here is optional. After saving this file,
+# rcode uses it right away.
+
+name = "My extension"
+description = "Shows what an extension can do"
+version = "1.0"
+author = ""
+
+# A language. With "keywords", rcode makes a simple coloring. For a better one,
+# put a .sublime-syntax file with the same name into this folder.
+[[language]]
+name = "Example"
+files = ["example"]
+comment = "#"
+block = ["/*", "*/"]
+indent = 4
+keywords = ["if", "else", "while", "return"]
+types = ["number", "text"]
+constants = ["true", "false"]
+strings = ["\"", "'"]
+# {file} is the file, {folder} its folder, {name} its name without the ending,
+# and {out} a place for the finished program.
+build = "echo Building {file}"
+run = "cat {file}"
+
+# A command. It gets the text on its input, and its output is used.
+# input:  "selection", "file" or "nothing"
+# output: "replace", "insert", "message", "terminal" or "nothing"
+[[command]]
+name = "Sort lines"
+run = "sort"
+keys = "Ctrl+Alt+S"
+
+[[command]]
+name = "Insert the date"
+run = "date +%F"
+input = "nothing"
+output = "insert"
+
+# A formatter that runs whenever a file of this language is saved.
+[[command]]
+name = "Format Python"
+run = "black -q -"
+input = "file"
+languages = ["Python"]
+on_save = false
+
+# Type the word and press Tab. $0 is where the cursor goes.
+[[snippet]]
+word = "fori"
+text = "for (int i = 0; i < $0; i++) {\n}"
+help = "A loop with a number"
+languages = ["C", "C++", "Java"]
