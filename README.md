@@ -20,7 +20,16 @@ views, folding and wrapping long lines are missing as well.
 
 ## Install
 
-You need [Rust](https://rustup.rs) and `libxkbcommon`. The compilers of your languages aren't included:
+On an up-to-date Arch Linux with `libxkbcommon`, there is nothing to build:
+
+```bash
+curl -LO https://github.com/hans-1337/rcode/releases/latest/download/rcode-x86_64.tar.gz
+curl -LO https://github.com/hans-1337/rcode/releases/latest/download/SHA256SUMS
+sha256sum -c SHA256SUMS && tar -xzf rcode-x86_64.tar.gz
+./rcode-x86_64/install.sh
+```
+
+To build it yourself, you need [Rust](https://rustup.rs) and `libxkbcommon`. The compilers of your languages aren't included:
 
 ```bash
 git clone https://github.com/hans-1337/rcode
